@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ScoutLabs — Brian Cipenga — EI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#e8e8e8;color:#333;line-height:1.4;}
+.page{width:297mm;background:white;margin:20px auto;box-shadow:0 2px 24px rgba(0,0,0,.18);overflow:hidden;}
+.header{background:#2c3e50;display:flex;align-items:stretch;position:relative;min-height:88px;}
+.header-accent{width:6px;background:#27ae60;flex-shrink:0;}
+.header-photo{width:88px;height:88px;flex-shrink:0;align-self:center;margin:0 16px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,0.2);box-shadow:0 0 0 2px #27ae60,0 3px 10px rgba(0,0,0,0.4);background:#3d5166;display:flex;align-items:center;justify-content:center;}
+.header-photo img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block;}
+.header-info{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0;}
+.header-name{color:white;font-size:24px;font-weight:700;letter-spacing:.3px;}
+.header-sub{color:#bdc3c7;font-size:11px;margin-top:4px;}
+.header-brand{text-align:right;padding:14px 20px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0;}
+.brand-name{font-size:15px;font-weight:700;color:white;letter-spacing:1px;}
+.brand-tagline{font-size:9px;color:#bdc3c7;margin-top:2px;}
+.brand-sub{font-size:8px;color:#95a5a6;margin-top:1px;}
+.subheader{background:#34495e;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;}
+.subheader-left{color:#bdc3c7;font-size:11px;}
+.subheader-left span{color:white;font-weight:700;font-style:italic;}
+.sys-tag{font-size:8.5px;color:rgba(189,195,199,0.7);margin-left:8px;font-style:italic;}
+.action-btns{display:flex;gap:8px;}
+.btn{padding:5px 18px;border:none;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;min-width:85px;opacity:.3;}
+.btn-f{background:#27ae60;color:white;}
+.btn-n{background:#e74c3c;color:white;}
+.btn-s{background:#f39c12;color:white;opacity:1;}
+.main-grid{display:grid;grid-template-columns:1fr 260px 200px;gap:0;border-bottom:1px solid #ddd;}
+.col-personal{border-right:1px solid #ddd;}
+.section-title{background:#ecf0f1;padding:8px 12px;font-size:10px;font-weight:700;color:#2c3e50;border-bottom:1px solid #ddd;text-transform:uppercase;letter-spacing:.3px;}
+.data-row{display:flex;border-bottom:1px solid #f0f0f0;}
+.data-row:last-child{border-bottom:none;}
+.dl{background:#f8f9fa;padding:7px 10px;font-size:9.5px;color:#7f8c8d;width:44%;border-right:1px solid #f0f0f0;}
+.dv{padding:7px 10px;font-size:9.5px;color:#2c3e50;font-weight:600;width:56%;}
+.col-stats{border-right:1px solid #ddd;display:flex;flex-direction:column;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;flex:1;}
+.stat-box{padding:9px 6px;text-align:center;border-bottom:1px solid #eee;border-right:1px solid #eee;}
+.stat-box:nth-child(2n){border-right:none;}
+.stat-num{font-size:19px;font-weight:300;color:#2c3e50;}
+.stat-lbl{font-size:8px;color:#7f8c8d;text-transform:uppercase;margin-top:2px;}
+.val-block{background:#fffdf5;border-top:2px solid #f39c12;display:flex;align-items:center;gap:14px;padding:10px 14px;}
+.val-circle{width:54px;height:54px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;flex-shrink:0;}
+.val-label{font-size:13px;font-weight:700;color:#f39c12;text-transform:uppercase;letter-spacing:.5px;}
+.val-sub{font-size:9px;color:#7f8c8d;margin-top:2px;}
+.col-keys{}
+.key-item{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;}
+.key-item:last-child{border-bottom:none;}
+.key-icon{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;margin-top:1px;}
+.key-icon.pos{background:#27ae60;}
+.key-icon.neg{background:#e74c3c;}
+.key-icon.warn{background:#f39c12;}
+.key-title{font-size:9.5px;font-weight:700;color:#2c3e50;}
+.key-desc{font-size:8.5px;color:#7f8c8d;margin-top:1px;line-height:1.4;}
+.desc-section{margin:12px 18px;border:1px solid #ddd;}
+.sec-hdr{background:#ecf0f1;padding:9px 14px;font-size:11px;font-weight:700;color:#2c3e50;border-left:4px solid #27ae60;}
+.desc-text{padding:11px 14px;font-size:10.5px;line-height:1.65;color:#2c3e50;text-align:justify;}
+.chars-section{margin:0 18px 12px;border:1px solid #ddd;}
+.chars-table{width:100%;border-collapse:collapse;}
+.chars-table thead th{background:#2c3e50;color:white;font-size:9px;font-weight:700;padding:6px 10px;text-align:left;text-transform:uppercase;letter-spacing:.3px;}
+.chars-table tbody tr:nth-child(even){background:#f8f9fa;}
+.chars-table tbody td{padding:5px 10px;font-size:9.5px;color:#444;border-bottom:1px solid #eee;vertical-align:middle;}
+.chars-table tbody td.lbl{color:#2c3e50;font-weight:600;}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:700;color:white;}
+.bar-wrap{height:13px;background:#e8e8e8;border-radius:2px;overflow:hidden;}
+.bar-in{height:100%;border-radius:2px;}
+.cat-row td{background:#eaf0f6!important;font-size:8px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.4px;padding:4px 10px!important;}
+.cat-of{color:#2980b9!important;}
+.cat-def{color:#e74c3c!important;}
+.cat-ind{color:#8e44ad!important;}
+.score-legend{display:flex;gap:8px;padding:5px 14px 7px;align-items:center;border-top:1px solid #f0f0f0;flex-wrap:wrap;}
+.sl-title{font-size:8px;color:#7f8c8d;text-transform:uppercase;letter-spacing:.3px;margin-right:4px;}
+.sl-item{display:flex;align-items:center;gap:3px;font-size:8px;color:#7f8c8d;}
+.sl-dot{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:white;}
+.b5{background:#1a8a4a;}.b4{background:#27ae60;}.b3{background:#f39c12;}.b2{background:#e67e22;}.b1{background:#e74c3c;}
+.nota-global-box{margin:0 18px 12px;border:1px solid #f39c12;background:#fffdf5;display:flex;align-items:center;gap:16px;padding:10px 16px;}
+.ng-circle{width:48px;height:48px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;flex-shrink:0;}
+.ng-title{font-size:11px;font-weight:700;color:#2c3e50;text-transform:uppercase;letter-spacing:.5px;}
+.ng-formula{font-size:8.5px;color:#7f8c8d;margin-top:3px;line-height:1.5;font-style:italic;}
+.comments-grid{margin:0 18px 12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cbox{border:1px solid #ddd;}
+.chdr{background:#ecf0f1;padding:8px 12px;font-size:10px;font-weight:700;color:#2c3e50;border-left:4px solid #27ae60;}
+.cbody{padding:10px 12px;font-size:9.5px;line-height:1.55;color:#444;}
+.cbody li{margin-bottom:5px;padding-left:12px;position:relative;list-style:none;}
+.cbody li:before{content:"•";color:#27ae60;font-weight:bold;position:absolute;left:0;}
+.analysis{margin:0 18px;border:1px solid #ddd;}
+.analysis-body{display:grid;grid-template-columns:1fr 1fr;}
+.acol{padding:10px 14px;font-size:9.5px;line-height:1.55;color:#444;}
+.acol:first-child{border-right:1px solid #eee;}
+.footer{background:#2c3e50;color:#95a5a6;text-align:center;padding:7px;font-size:9px;margin-top:12px;}
+.p2header{background:#2c3e50;height:50px;display:flex;align-items:center;padding:0 20px;position:relative;}
+.p2accent{position:absolute;left:0;top:0;width:6px;height:100%;background:#27ae60;}
+.p2title{color:rgba(255,255,255,0.85);font-size:16px;font-weight:300;margin-left:12px;flex:1;font-style:italic;}
+.p2brand{text-align:right;color:white;}
+.kpi-strip{display:flex;padding:10px 18px;gap:8px;background:#f8f9fa;border-bottom:1px solid #ddd;}
+.kpi{flex:1;background:white;border:1px solid #e0e0e0;border-radius:3px;padding:8px 5px;text-align:center;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#f39c12;}
+.kpi-n{font-size:17px;font-weight:300;color:#2c3e50;line-height:1.1;}
+.kpi-l{font-size:7px;color:#7f8c8d;text-transform:uppercase;letter-spacing:.3px;margin-top:3px;}
+.p2main{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #ddd;}
+.p2col:first-child{border-right:1px solid #ddd;}
+.sbox-h2{background:#ecf0f1;padding:7px 12px;font-size:10px;font-weight:700;color:#2c3e50;border-left:4px solid #27ae60;text-transform:uppercase;letter-spacing:.3px;}
+.wbars{padding:8px 14px 4px;}
+.wbar-cat{font-size:7.5px;font-weight:700;color:#2c3e50;text-transform:uppercase;letter-spacing:.4px;margin:7px 0 3px;padding-bottom:2px;border-bottom:1px solid #eee;}
+.wbar-cat:first-child{margin-top:0;}
+.wbar-row{display:flex;align-items:center;margin-bottom:4px;gap:5px;}
+.wbar-lbl{width:128px;font-size:8px;color:#555;flex-shrink:0;line-height:1.2;}
+.wbar-num{width:30px;font-size:8.5px;font-weight:600;color:#2c3e50;flex-shrink:0;text-align:right;}
+.wbar-track{flex:1;height:7px;background:#ecf0f1;border-radius:2px;overflow:hidden;}
+.wbar-fill{height:100%;border-radius:2px;background:#27ae60;}
+.wbar-pct{width:30px;font-size:7.5px;color:#7f8c8d;flex-shrink:0;text-align:right;}
+.attr-grid{display:flex;gap:0;padding:10px 14px;}
+.attr-item{flex:1;text-align:center;padding:8px 4px;border-right:1px solid #eee;}
+.attr-item:last-child{border-right:none;}
+.attr-val{font-size:20px;font-weight:300;color:#2c3e50;}
+.attr-lbl{font-size:8px;color:#7f8c8d;text-transform:uppercase;margin-top:2px;}
+.monthly{padding:10px 14px;}
+.month-row{display:flex;gap:6px;}
+.mbox{flex:1;text-align:center;}
+.mname{background:#ecf0f1;padding:4px;font-size:8.5px;color:#7f8c8d;font-weight:600;border:1px solid #ddd;border-bottom:none;}
+.mval{padding:6px;font-size:12px;font-weight:300;color:#2c3e50;border:1px solid #ddd;border-top:none;}
+.mval.warn{background:#fff3cd;color:#856404;}
+.mval.good{background:#d4edda;color:#155724;}
+.heatbox{padding:10px;background:#f8f9fa;}
+.heatbox img{width:100%;border-radius:4px;border:1px solid #ddd;}
+.heat-cap{font-size:9px;color:#7f8c8d;margin-top:6px;font-style:italic;}
+.dtable{width:100%;border-collapse:collapse;}
+.dtable td{padding:5px 12px;font-size:9px;border-bottom:1px solid #eee;}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable td:first-child{color:#7f8c8d;width:62%;}
+.dtable td:last-child{color:#2c3e50;font-weight:600;text-align:right;}
+.dtable .dcat td{background:#ecf0f1;color:#2c3e50;font-weight:700;font-size:8px;text-transform:uppercase;letter-spacing:.3px;padding:4px 12px;}
+.verdict{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #ddd;}
+.vbox{padding:9px 12px;text-align:center;border-right:1px solid #ddd;}
+.vbox:last-child{border-right:none;}
+.vbox-lbl{font-size:8px;color:#7f8c8d;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px;}
+.vbox-val{font-size:12px;font-weight:700;color:#2c3e50;}
+.vbox-sub{font-size:8px;color:#7f8c8d;margin-top:2px;}
+.ttable{width:100%;border-collapse:collapse;}
+.ttable td{padding:6px 12px;font-size:9.5px;border-bottom:1px solid #eee;color:#444;}
+.ttable tr:last-child td{border-bottom:none;}
+.dsources{text-align:center;padding:7px;font-size:9px;color:#95a5a6;border-top:1px solid #eee;}
+.dsources a{color:#3498db;text-decoration:none;}
+.sbox2{border:1px solid #ddd;margin-bottom:10px;}
+.sbox2:last-child{margin-bottom:0;}
+.evolution-note{padding:8px 14px;font-size:9px;color:#666;background:#f8f9fa;border-top:1px solid #eee;font-style:italic;}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<div class="page">
+
+  <div class="header">
+    <div class="header-accent"></div>
+    <div class="header-photo">
+      <img src="data:image/jpeg;base64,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" alt="Brian Cipenga">
+    </div>
+    <div class="header-info">
+      <div class="header-name">Brian Kibambe Cipenga</div>
+      <div class="header-sub">Extremo Izquierdo (LW) &nbsp;·&nbsp; CD Castellón &nbsp;·&nbsp; LaLiga Hypermotion &nbsp;·&nbsp; En propiedad · Contrato hasta 30/06/2026 · Dorsal 16</div>
+    </div>
+    <div class="header-brand" style="display:flex;align-items:center;gap:10px;">
+      <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAB4AHgDASIAAhEBAxEB/8QAHQABAAMAAwEBAQAAAAAAAAAAAAYHCAQFCQMCAf/EAEIQAAEDAwIDBAULAgQGAwAAAAECAwQABQYHERIhMQgTQVEUIjI2dBUWI0JSYWJxgaGycpEzU4KzFzQ1Y3ODoqPB/8QAGwEAAQUBAQAAAAAAAAAAAAAAAAECAwQFBgf/xAAxEQABAgMGBAQHAAMAAAAAAAABAAIDBBEFBhIhMUFRYXGBsdHh8BMUIjIzkaEjUoL/2gAMAwEAAhEDEQA/AMZUpShCUpShCUpWk+yNoDIzO4xszy+3qTjTK+KFFdTt8pOA9SP8lJ9o9FeyN+dNe8MFSlAqo9ob2bMu1FiMXy5PDHcfeO7Ml9krflDzZa5Ep/ESB5b1oZHY102Fp7lVwy0y9v8AmhIYHP8Ao4On3dfvrTMSMzGbCWwkEJCdwNtgOgA8APKqGsOsmUq7V8nSu7N2Jy1usLMcwwtTsdaWu9SlxwnZSykesAnYEjY8jvEGxX5k05efp+ylqAsua5dmnLNO4Ui+2qQMjx9jm8+y0USIqfN1rmQn8QJHntVFV7Iy4zMlBSsJ3KSncgHkeoI8QfKsC9rvs/v4fcJObYfb1Kxx5XHOiMjf5OcJ9oD/ACVeB+qeR2G1K17gcL9ePH199AgahZopSlTJqUpShCUpShCUpShCVyrTbbhd7ixbbXCkzpshYQzHjtlxxxR8AkczU/0E0hv2rOSLhwl+gWiJsq43JbZUhgHolI+u4rwT+p2FehGj+j+GabW0NY9agzJWgJfnvkLmP+fEv6gP2UbConxQ04RmfevD3RKBus89nvsnBl5i/wCpzSH307OM2NC920HqDJWOR/8AGn9T1FXB2jdZbRo3jTUC2NRpmTS2eGBC22bYbHIOLSn2W09EpG3ERsOhIkXaC1Rg6S4N8pIgOTrnKUpi2xENqKFu7b8ThHRCep8T0HXcYFdsOV6gZBLyrL7g8iROc7x1x1P0rnkEo6ISByA6AAACnwJaJGfU5n+D3xP8TIsZkNuZouzh9pDWeNeDcvnrIfUpfEqO9GZUwR9ng4QAPy2P31BbRmmS2vPG85iXNwX9ExUwy1gKK3VE8RUDyIPEQR5HarN+bWKWGzOvyLaw8zHbK3XX0BxxW33nxPQAVThdT8q+k+hfRekcfo3Dy24t+72/LltVyPLGDTEcyq8GZEauEaKzpXaO1nfuouHz4lNKC+JLLUdlLIHlwcGxH571sPs2602nWHHXLXd240TKIjJE2Jtu3JbPIuoSeqDvspB34SfIg1lEY3il+szUiNbGGWZCAtt1hHduJ/UeI6EGouMdyjA75EynE7i8uTAdDrLrKNnm/wA09FpI3BHiCQRtSx7PeG11HJNhTzHOocjzV+9oXsnolPSL/pm01Fkq3W9ZFrCWnT4mOs8kn/tq5eRHIVjy8Wy42e5v2y7QZMGdHWUPR5DZQ42oeBSeYr1B7PeqMLVrBBcnIC4VzikMXKKttQQlzbfibJ6oV1HiOh6bn76uaQYZqRbSxkVqD8hCClicyQiZH8uFz6wH2V7iszE+H92Y479x5frdXsjovKylWbr9o7fdJshbjy3PlCzTCo2+5IQUpdA6oWPqODxT+o38KyqcEOFQmpSlKVCV+kJUtaUISVKUdgANyTX5qR6XMsyNTMWjyACy7eYiHAehSXkA/tQhemGgOARNPtOLTjrbKEyI7SXpyx1dmLSC6o+e24QPuSKsWuBFclpQvu4rakl1Z3Lu2/rHw2rqLzmlls15h2W63K1w7jNKRHjOzAHF8SuFJ24eQKvVBOwJ5DnWfAmWYcRBqc/td5bDJSOYa+oVM9q+7F3ILTZ0OerHYU+tIP1lnYfsDVJ1dWUYtF1R1BukqxZvjj8lsBKoTbylutIbPAdxy3AVuCQNgTtUfa0qYcys4snO8eVeU+3CQpRdHq8RTt04uH1uHrtz22res+0JaDLhriQcyfpdua8NtFiTcrHixS4DLqPNVRf7tbrcyxCnWqPckyWHHXG1lQUhW47k7g9N0lRHiNvOuo+cll9L9K+acHvODvyriVv6dwcPfdfY/B++/OrPyHRFdxbuuUr1Fxf5OjS1RHXEcaksOIUGwxy6rB4U8IG5JGw518p2l+IwMYgom5ziTBuDCjEmrS8HXXUqIJB8goFJb235HxG9cvMzESLE+KREq46DGKeAy0yXaScvZ8OC1ji2oGZI1O+yhuP3e3XJl6BBtMe2iPHQ8hKFEla+I98dyfZJWFBPgAedcyu/smkkW1ZY82NTcVVKtPeuT4+zu7bTaCXgs9AAgq38qnb+h89mfDgqyuzIfnJWqI0oL43koAKinz2BBP51vWRaLIDHQoxdTUEh57aHSle65y25Jj4wfK0oRmBQZ+q7DsoXXuckutoWvlKjJeQCeqkHY/sqtHVmrAsaZwjWW12t3LLNIunA4HIiF8J5pGzSiTycUDxJRzJCSdttt71tuWWu5ORG7fPtkpUwviMGpgUXSyoJeCdh9RRAV5Gq8zNwvmHuaCQaH7XcKcOVe6JSG9sINdkRzCjmvmARNQtObrjbraO/ktl2E4QPoZaAS0sHw32KD9yjXlY6hbTim3EFC0EpUkjYgjqK9h5S5SkIDkVtKQ4g7h3cj1h4bV5N6qtNMaoZWwwAGm71MQgD7IfWB+1QS0RrnOa2tNcwRr1A4V7qy4UAqo1SlKtpiVyrRNetl1iXGP8A40V9D7f9SFBQ/cVxaUIXrjZcvs8q0Q7g044pidHbmMKSjcKbdSHEnf8A1VUt51Hsdh1Pu90tN+ZbRPcjM3WPNs7zriDH4k7srQtI2UlRHCrkFesOpFRHsl5WMo0WiQHneOfjbxt7wJ9Yx1brYV+Q9dH+gVX2ee+17+Od/lXGS9rT0K1I0jEAwMALcjWh03206hdjd+xJS06mKTpsd/0rw0f+T5U213VeRsTbbjjs9u3tsWp1h5SpSuNXfLWs8QSlWwSkAE8z0Arm3i7y8Eh3xUPJrbFs91nTJUd1y0POzI8qSFr5lKwlaUrJUFEb8ICPxVFNAPdWd8cf9tNfbXr3LY+Ob/iusM3wtAWx8lRuDFTQ106qQ3flBaHy9ThrTXPwXR4xJw+32+bjNpyty6R7oICGY91sa20tyo6kpS6Fx1NqStSQndweuFoSvdXMVa9stbiLFjUO7ZO/OlWe+quinFtvO7t7PBMdK3FFxQSHQAtZUohPPryzNiHvZaPjmf5itP8A1v1qW8t7Z+zIkNsENzBOYPmE+2Luykm9rYZOY3Poqqut4x2Hec8t72WvJjX1Vza7sRZ6vR1yEFG5aDvcK4Tz4ggKI6EHnU0tF5uuWN2HJbZkFg9Psb0qOnjtMpLDjbrLadikucYUCN999iDtt41QWZe914+Oe/matvQT3OkfHL/gitC2bxzklZzZmGG4jh1Bpn3Vq0LryUvKCMwuqabjfsu5ypUTHXVrumQxU45PyVm+PJbtLi5okoWh4tJXxcIQVsjZZHEEEo58jUe0vuOn9jz2y3K35JcXH1emtSYotjiGZEiU8FJfAJPAsICUKPMKCEnkRz+uv3unC+OH8FVVWDe+ll+Oa/kKLIvHOTlmmaiBuIYtAaZd0SF15KPJmM8urnuNuy2bdcstDFslTFuOBmGwuW+pSNgltpJWo7/kmvJa8TnrndplykHd6W+t9w/iWoqP7mtydq3LE4ropPiNOcNwyNwWyOAfWDA2XIVt5cISj/2VhGtm7M3NT0i2bmgA5+lBTIZDc8z3XDTbGQ4hYzQJSlK6FVkpSlCFbXZVz1rB9Uo7Vyf7qyXpHyfcFE+q2FEd28f6F8JJ+yVVampUSRCz++RpTRbdTNWSk+RO4P5EEEVlGtMWfLPn3o61f3m3JORYi0iJeUt7F2RA6Mytuqij2F+P1vGse0JJroomWj6gMJ6Vr/D4ldVdS1YcjMlsY0a4a8D6q4tAPdWd8cf9tNfbXr3LY+Ob/iuopoJn2FNY7LjScotUR9yZxpalSAyop4EjfZe3iDUh1puNvuOEMOW+fEmI9Ob9aO+lweyv7JNeSRZeLDvIHPaQMY1B4LomRocW1g6G4EF2xqqrxD3stHxzP8xWn/rfrWYMQ97LR8cz/MVp/wCt+tPvz+eF0PirV5Pys6FZhzL3uvHxz38zVt6Ce50j45f8EVUmZe914+Oe/matLRW4W+3YVIcuM+JDQZy9lSH0tg+oj7RFbN5Gl1jMAH+vgr1sZWc3/lfbX73ThfHD+CqrDTqLImZ5Y48VpTrqpzWyUjfkFbk/kBuT+VSnXvP8KdxyLGjZRapb6JgWpqLIDygngUN9kb+JFQO65YjBNH3cjYbcjZHljTkSxhzk5Hgnk9L26pK/YQd9+fEPGrl1ZCK+zGwXtIxFwzFMjvnyWTCtqWkrLcC4F+dBvnx4BQTtX581m+qD0a2SA9Y7Eg2+ApJ9V0pO7rw/rXvsfshNVDSlejwYTIMNsOGKNAoByC8ycS41KUpSpEiUpShCVKdLM0uGA5pDyKAhD6G92pcVz/Dlx18nGVjxCk/2Ox8Ki1KQgEUKFZutOG26xXCDkeKuLl4bkTZlWh8jctc/pIy/JxpXqkeW331AGHXI7gcYcW0sdFIUUn+4qw9F8ss67fN01zmQpGJ3twLalEbm0zdtm5Sfw9ErHinn4c4tnmK3jC8qm45fGO6lxV7cSeaHUHmlxB8UKGxB/wD0Go4Zwn4bu3TzHrxS5j6gpHp9qNKs1/tz97C5sOPJbcWtIHfJSlQJ28Fch0P962qM2xT5nfPL5ciCxcHeel8Xq/07dePflwbcW/LavPO2QZlzuMa3W6K9LmSnUssMMoKlurUdkpSB1JNW9M7PWrMfH3mwi3yEstOXB+0x7shx1stgJUotg8HHsrbkSTsR91cxeC6UC2Hw34ywt1puN+h4H+FarbZmXNDYpxU0rqO+6jOomo0m9ZDcn7Hxw4UiU4424obPKSpRIJ+zy8B/eoC+65IcLj7i3Vnqpaio/vX8dbcadW06hTbiFFK0KGxSRyIIPQ13WC4teMzymFjljj99Mlr4QTyQ0gc1OLPghI3JNdLBgQpWGGtyACqTc/Mzrqxnk8BsOg0Uj0Yw63364zcgyhxcXDsebTLvD6RsXBv9HGR5uOq9UDy3PlUe1SzS4Z9mkvIZzaI6FhLMOI3ybiRkDZplA8AlP9zufGpPrNlVnZt8LTTB5BcxayOFyRLHI3acRs5KV+Ec0tjwTz8eVX09gJON2vgPevoqp4JSlKkSJSlKEJSlKEJSlKEJV24LNjav4jE05vkppjMLU0U4rcn1ACW2Ofye6o//AFk9D6v3Gkq/bLrjLyHmXFtuNqCkLQdlJI5ggjoaa9mIUSg0Vw9mxqPYe0HaIGTR3ob7br8IsOqDKkyFIU2ltaj7AJJSSOfPYda3W+LqvvmWWrS3LRBkRU2oLEb0YrI2KCR9KjhSNj6o38t9k4raDGvuPd42WWNVLTG9dPJAyGOge0PD0lA6/aA3/pgtz1H1MuNnOI3HK8glROL0cwXnlKWSDw92dxxk78uHf7qayJXJ2o916IIpoubri7CyjXfIfmlEdfam3FLMVlpIUt50JShXCE7hRU4FHcEg771Is6mRNHcPl6dWOUy/mV3ZCcquLKuIQ2iN/k9pX+4R19n7k80oj9n/ABwPvhp7VS7RvoGuShjsZY9tXh6QsHkPqj/5UK+66++4++4t11xRWta1FSlKJ3JJPUk00f5SHbbc+fl++CNF+KUpUyRKUpQhKUpQhKUpQhKUpQhKUpQhcm1z5tquUa5W2U9EmRXEusPtLKVtrSdwoEdCDV/I1vw30L/iG7iLS9Wkt+ih/ux6Ape3/UC3077b1eHpvz6cgpTHwmxKYglBI0VB3i5T7xdZV1ukt6ZOluqdffeVxLcWo7kk+dcSlKekSlKUISlKUISlKUIX/9k=" alt="CD Castellón" style="height:54px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));">
+      <div>
+      <div class="brand-name">ScoutLabs</div>
+      <div class="brand-tagline">No es ver fútbol, es saber de fútbol</div>
+      <div class="brand-sub">Insight Scouting · v2.0</div>
+    </div>
+    </div>
+  </div>
+
+  <div class="subheader">
+    <div class="subheader-left">
+      Secretaría Técnica: <span>Informe Scouting — 24/03/2026</span>
+      <span class="sys-tag">· Sistema ScoutLabs v2.0 · LaLiga Hypermotion × 0.92</span>
+    </div>
+    <div class="action-btns">
+      <button class="btn btn-f">FIRMAR</button>
+      <button class="btn btn-n">NO FIRMAR</button>
+      <button class="btn btn-s" style="opacity:1;">SEGUIMIENTO</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="col-personal">
+      <div class="section-title">Datos Personales</div>
+      <div class="data-row"><div class="dl">Nombre</div><div class="dv">Brian Kibambe Cipenga</div></div>
+      <div class="data-row"><div class="dl">F. nacimiento</div><div class="dv">11/03/1998 (28 años)</div></div>
+      <div class="data-row"><div class="dl">Lateralidad</div><div class="dv">Derecha</div></div>
+      <div class="data-row"><div class="dl">Nacionalidad</div><div class="dv">RD Congo 🇨🇩</div></div>
+      <div class="data-row"><div class="dl">Altura / Peso</div><div class="dv">169 cm / —</div></div>
+      <div class="data-row"><div class="dl">Club / Contrato</div><div class="dv">CD Castellón · 30/06/2026</div></div>
+      <div class="data-row"><div class="dl">Comunitario</div><div class="dv">No (extra-UE)</div></div>
+      <div class="data-row"><div class="dl">Demarcación</div><div class="dv">Extremo Izquierdo (LW)</div></div>
+      <div class="data-row"><div class="dl">Agente</div><div class="dv">MadeinFootball</div></div>
+      <div class="data-row"><div class="dl">Valor mercado</div><div class="dv">1.400.000 €</div></div>
+    </div>
+
+    <div class="col-stats">
+      <div class="section-title">Estadísticas Temporada 25/26</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num">22</div><div class="stat-lbl">P. Jugados</div></div>
+        <div class="stat-box"><div class="stat-num">1.687</div><div class="stat-lbl">Minutos</div></div>
+        <div class="stat-box"><div class="stat-num">5</div><div class="stat-lbl">Goles</div></div>
+        <div class="stat-box"><div class="stat-num">0.27</div><div class="stat-lbl">Goles/90</div></div>
+        <div class="stat-box"><div class="stat-num">7</div><div class="stat-lbl">Asistencias</div></div>
+        <div class="stat-box"><div class="stat-num">1</div><div class="stat-lbl">T. Amarillas</div></div>
+        <div class="stat-box" style="border-bottom:none;"><div class="stat-num">12%</div><div class="stat-lbl">Eficacia tiro</div></div>
+        <div class="stat-box" style="border-bottom:none;"><div class="stat-num">337</div><div class="stat-lbl">Min/gol</div></div>
+      </div>
+      <div class="val-block">
+        <div class="val-circle">2.7</div>
+        <div>
+          <div class="val-label">SEGUIMIENTO MATIZADO</div>
+          <div class="val-sub">Nota ponderada EI · Wyscout /90 · LaLiga Hypermotion</div>
+          <div class="val-sub">Media SofaScore: 6.9 | Equipo de la Semana: 2×</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-keys">
+      <div class="section-title">Puntos Clave</div>
+      <div class="key-item">
+        <div class="key-icon pos">+</div>
+        <div><div class="key-title">Impacto intermitente pero decisivo</div><div class="key-desc">5G+7A = 32% goles equipo. 2× Equipo de la Semana. Producción concentrada en momentos clave.</div></div>
+      </div>
+      <div class="key-item">
+        <div class="key-icon pos">+</div>
+        <div><div class="key-title">Capacidad creativa verificada</div><div class="key-desc">CRE 64 SofaScore. 1.6 pases clave/partido. 7 asistencias lidera creación Castellón.</div></div>
+      </div>
+      <div class="key-item">
+        <div class="key-icon pos">+</div>
+        <div><div class="key-title">Presión alta como fortaleza</div><div class="key-desc">3.8 recuperaciones/90. 1.55 recuperaciones zona rival. Intensidad defensiva notable.</div></div>
+      </div>
+      <div class="key-item">
+        <div class="key-icon pos">+</div>
+        <div><div class="key-title">Versatilidad posicional</div><div class="key-desc">Uso principal LW pero con presencia en ED. 1 gol pie derecho. Movilidad interior-área.</div></div>
+      </div>
+      <div class="key-item">
+        <div class="key-icon neg">!</div>
+        <div><div class="key-title">Eficiencia técnica baja</div><div class="key-desc">Regates 42% (aj. 38.6% ×0.92). Pase 72% (aj. 66.2%). 17.7 pérdidas/90. Control irregular.</div></div>
+      </div>
+      <div class="key-item">
+        <div class="key-icon warn">⚠</div>
+        <div><div class="key-title">Rendimiento inconsistente</div><div class="key-desc">Evolución SofaScore: 6.8→7.0→6.9→7.1→6.3→7.4. Caídas puntuales con recuperación.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="desc-section">
+    <div class="sec-hdr">DESCRIPCIÓN DEL JUGADOR</div>
+    <div class="desc-text">
+      Brian Kibambe Cipenga (28 años, diestro, 169 cm) es un extremo izquierdo congoleño de perfil <strong>intermitente pero decisivo</strong> que milita en el CD Castellón. Su temporada 2025/26 muestra el paradigma del jugador de impacto concentrado: con 5 goles y 7 asistencias participa en el 32% de la producción ofensiva de su equipo, a pesar de una nota técnica ponderada de solo 2.7 en el sistema ScoutLabs. Esta discrepancia entre datos fríos y rendimiento real explica su categorización de <strong>SEGUIMIENTO MATIZADO</strong> — no es un perfil técnico dominante, pero es un generador de goles efectivo. Su fortaleza radica en la lectura de espacios y capacidad asociativa (CRE 64, ATT 65 SofaScore) más que en el dominio individual: 42% de regates completados y 17.7 pérdidas por partido evidencian limitaciones técnicas significativas. Sin embargo, su presión alta (3.8 recuperaciones/90) y posicionamiento ofensivo (4.47 toques área/90) lo convierten en un jugador útil para sistemas estructurados que buscan un desequilibrante funcional. Internacional absoluto con RD Congo desde octubre 2025 (6 caps), contrato hasta 2026 y valor de mercado real de 1.4M€. La evolución de su rendimiento —con caídas puntuales a 6.3 pero recuperación a 7.4— sugiere un jugador gestionable en carga pero no consistente en elite. Recomendación: seguimiento activo para valorar en contexto de equipo con posesión estable, no como referencia técnica individual.
+    </div>
+  </div>
+
+  <div class="chars-section">
+    <div class="sec-hdr">CARACTERÍSTICAS DEL JUGADOR · Notas 1–5 · Sistema ponderado Wyscout /90 · LaLiga Hypermotion × 0.92</div>
+    <table class="chars-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Característica</th>
+          <th style="width:34px;text-align:center;">Val.</th>
+          <th style="width:14%">Barra</th>
+          <th style="width:7%;text-align:center;font-size:8px;">Peso</th>
+          <th style="width:36%">Dato que genera la nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row"><td colspan="5" class="cat-of">▸ Comportamientos Ofensivos</td></tr>
+        <tr>
+          <td class="lbl">Desborde 1x1 (velocidad – habilidad)</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">20%</td>
+          <td style="font-size:9px;color:#555;">Regates 42% ×0.92 = 38.6% → umbral 38–43 = 2</td>
+        </tr>
+        <tr>
+          <td class="lbl">Finalización (centros, remates, definición)</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">18%</td>
+          <td style="font-size:9px;color:#555;">Eficacia tiro 12% · 4 goles área · 1 gol cabeza = 3</td>
+        </tr>
+        <tr>
+          <td class="lbl">Polivalencia – Intercambio de posiciones</td>
+          <td style="text-align:center;"><span class="badge" style="background:#27ae60;">4</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:80%;background:#27ae60;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">LW principal + ED · 1 gol pie dcho · movilidad interior = 4</td>
+        </tr>
+        <tr>
+          <td class="lbl">Variabilidad en sus acciones con balón</td>
+          <td style="text-align:center;"><span class="badge" style="background:#27ae60;">4</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:80%;background:#27ae60;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">Regate 2.0/90 + centro + pase área + tiro 1.9/90 = 4</td>
+        </tr>
+        <tr>
+          <td class="lbl">Conducción en contraataque</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">12%</td>
+          <td style="font-size:9px;color:#555;">Regates% 38.6% · duelos of. ganados 21.8% = 2</td>
+        </tr>
+        <tr>
+          <td class="lbl">Desmarques de ruptura – apoyo</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">15%</td>
+          <td style="font-size:9px;color:#555;">4.47 toques área/90 · movilidad alta pero no excepcional = 3</td>
+        </tr>
+        <tr>
+          <td class="lbl">Duelos individuales – Balones divididos</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">Duelos totales 44% ×0.92 = 40.5% → umbral 33–40 = 3</td>
+        </tr>
+
+        <tr class="cat-row"><td colspan="5" class="cat-def">▸ Comportamientos Defensivos</td></tr>
+        <tr>
+          <td class="lbl">Presión tras pérdida</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">10%</td>
+          <td style="font-size:9px;color:#555;">Sofascore: presión alta = fortaleza · 3.8 recuperaciones/90 = 3</td>
+        </tr>
+        <tr>
+          <td class="lbl">Recuperación de la posición defensiva</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">Intercepciones 0.4/90 · recuperaciones último tercio 0.6 = 2</td>
+        </tr>
+        <tr>
+          <td class="lbl">Ayudas defensivas al lateral</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">Entradas 1.6 · intercepciones 0.4/90 · cobertura limitada = 2</td>
+        </tr>
+        <tr>
+          <td class="lbl">ABP</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">1 gol cabeza · receptor ABP efectivo · no ejecutor = 3</td>
+        </tr>
+
+        <tr class="cat-row"><td colspan="5" class="cat-ind">▸ Características Individuales</td></tr>
+        <tr>
+          <td class="lbl">Características Físicas</td>
+          <td style="text-align:center;"><span class="badge" style="background:#f39c12;">3</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:60%;background:#f39c12;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">169 cm · agilidad alta · duelos aéreos 42% · velocidad implícita = 3</td>
+        </tr>
+        <tr>
+          <td class="lbl">Características Técnicas</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">10%</td>
+          <td style="font-size:9px;color:#555;">Pase% 72% ×0.92 = 66.2% → umbral 65–70 = 2 · control = debilidad</td>
+        </tr>
+        <tr>
+          <td class="lbl">Características Tácticas</td>
+          <td style="text-align:center;"><span class="badge" style="background:#e67e22;">2</span></td>
+          <td><div class="bar-wrap"><div class="bar-in" style="width:40%;background:#e67e22;"></div></div></td>
+          <td style="text-align:center;font-size:8px;color:#7f8c8d;">—</td>
+          <td style="font-size:9px;color:#555;">TAC 39 SofaScore · posicionamiento ofensivo OK · toma decisiones irregular = 2</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="score-legend">
+      <span class="sl-title">Escala:</span>
+      <span class="sl-item"><span class="sl-dot b5">5</span> Excepcional</span>
+      <span class="sl-item"><span class="sl-dot b4">4</span> Por encima</span>
+      <span class="sl-item"><span class="sl-dot b3">3</span> Estándar</span>
+      <span class="sl-item"><span class="sl-dot b2">2</span> Por debajo</span>
+      <span class="sl-item"><span class="sl-dot b1">1</span> Carencia</span>
+    </div>
+  </div>
+
+  <div class="nota-global-box">
+    <div class="ng-circle">2.7</div>
+    <div class="ng-body">
+      <div class="ng-title">Nota global ponderada Extremo — Sistema ScoutLabs v2.0 · SEGUIMIENTO MATIZADO</div>
+      <div class="ng-formula">
+        Desborde (2)×20% + Finalización (3)×18% + Profundidad (3)×15% + Asociación (4)×15% + Conducción (2)×12% + Presión (3)×10% + Técnicas (2)×10%
+        = 0.40 + 0.54 + 0.45 + 0.60 + 0.24 + 0.30 + 0.20 = <strong>2.73 → 2.7</strong>
+        <br><em>Impacto real: 5G+7A (32% producción equipo) justifica seguimiento pese a nota técnica</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="comments-grid">
+    <div class="cbox">
+      <div class="chdr">COMENTARIOS TÁCTICOS</div>
+      <div class="cbody"><ul>
+        <li><strong>Perfil "intermitente pero decisivo":</strong> 5 goles y 7 asistencias en 22 partidos, pero con rendimiento fluctuante (6.3–7.4 SofaScore). 2 veces Equipo de la Semana demuestra capacidad de impacto puntual.</li>
+        <li><strong>Generador vs. dominador:</strong> Lidera creación del Castellón con 7 asistencias, pero no domina el 1x1 (42% regates). Su valor está en la asociación, no en la individualidad.</li>
+        <li><strong>Presión alta efectiva:</strong> 3.8 recuperaciones/90 y 1.55 en zona rival. Sofascore identifica "presión alta" como fortaleza explícita. Compromiso defensivo notable para un extremo.</li>
+        <li><strong>Limitaciones estructurales:</strong> 0.4 intercepciones/90 y baja cobertura al lateral. En bloque bajo, su aportación defensiva es mínima. Requiere equipo que presione alto.</li>
+      </ul></div>
+    </div>
+    <div class="cbox">
+      <div class="chdr">COMENTARIOS TÉCNICOS</div>
+      <div class="cbody"><ul>
+        <li><strong>Físicas:</strong> 169 cm, complexión ligera y ágil. Duelos aéreos 42% (bajo) pero 1 gol de cabeza esta temporada. Velocidad implícita en 2.0 regates/90 completados.</li>
+        <li><strong>Técnicas:</strong> TEC 55 SofaScore. Pase 72% (66.2% ajustado) — por debajo estándar Segunda. "Control de balón" identificado como debilidad explícita. 17.7 pérdidas/90.</li>
+        <li><strong>Tácticas/ABP:</strong> TAC 39 SofaScore — toma de decisiones irregular. Ejecutor de centros con precisión media. Mejor como receptor ABP (1 gol cabeza) que como lanzador.</li>
+        <li><strong>Evolución reciente:</strong> Caída puntual a 6.3 (febrero) con recuperación a 7.4 (marzo). Patrón de inconsistencia mensual. Gestión de carga física puede influir.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="analysis">
+    <div class="sec-hdr">ANÁLISIS INDIVIDUAL</div>
+    <div class="analysis-body">
+      <div class="acol"><strong style="color:#2c3e50;">Psicológicas:</strong> Perfil competitivo con madurez emocional — solo 1 tarjeta amarilla en 22 partidos pese a ser jugador de contacto frecuente. Capacidad de respuesta tras bajones (recuperación 6.3→7.4). No muestra liderazgo explícito pero sí constancia: 18 titularidades de 22 posibles. Gestión emocional correcta para contexto de presión.</div>
+      <div class="acol"><strong style="color:#2c3e50;">Personales:</strong> Natural de Kinshasa (RD Congo). Debut internacional absoluto 14/10/2025 — 6 caps, 0 goles. Agente MadeinFootball. Contrato hasta junio 2026 (estabilidad contractual). Valor mercado 1.4M€ (ajustado tras revisión). No comunitario. Perfil de jugador de selección nacional en desarrollo tardío (debut a los 27 años).</div>
+    </div>
+  </div>
+
+  <div class="footer">ScoutLabs &middot; No es ver fútbol, es saber de fútbol &middot; Insight Scouting &middot; Sistema v2.0 · LaLiga Hypermotion × 0.92 · 24/03/2026</div>
+</div>
+
+
+<!-- PÁGINA 2 -->
+<div class="page">
+  <div class="p2header">
+    <div class="p2accent"></div>
+    <div class="p2title">BRIAN CIPENGA &middot; WYSCOUT /90 + SOFASCORE &middot; LaLiga Hypermotion · Temporada 2025/26</div>
+    <div class="p2brand">
+      <div class="brand-name" style="font-size:13px;">ScoutLabs</div>
+      <div class="brand-tagline" style="font-size:8px;">Insight Scouting · v2.0</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-n">0.27</div><div class="kpi-l">Goles /90</div></div>
+    <div class="kpi"><div class="kpi-n">0.37</div><div class="kpi-l">Asist /90</div></div>
+    <div class="kpi"><div class="kpi-n">0.64</div><div class="kpi-l">G+A /90</div></div>
+    <div class="kpi"><div class="kpi-n">1.9</div><div class="kpi-l">Tiros /90</div></div>
+    <div class="kpi"><div class="kpi-n">4.47</div><div class="kpi-l">Toques área</div></div>
+    <div class="kpi"><div class="kpi-n">44%</div><div class="kpi-l">Duelos ganados</div></div>
+    <div class="kpi"><div class="kpi-n">42%</div><div class="kpi-l">Regates éxito</div></div>
+    <div class="kpi"><div class="kpi-n">72%</div><div class="kpi-l">Prec. pase</div></div>
+    <div class="kpi"><div class="kpi-n">2.7</div><div class="kpi-l">Nota global</div></div>
+    <div class="kpi"><div class="kpi-n">6.9</div><div class="kpi-l">Media SofaScore</div></div>
+  </div>
+
+  <div class="p2main">
+
+    <div class="p2col">
+      <div class="sbox-h2">ESTADÍSTICAS WYSCOUT — Promedio / 90 min</div>
+      <div class="wbars">
+
+        <div class="wbar-cat">Producción ofensiva</div>
+        <div class="wbar-row"><div class="wbar-lbl">Goles /90</div><div class="wbar-num">0.27</div><div class="wbar-track"><div class="wbar-fill" style="width:27%;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">xG /90 (est.)</div><div class="wbar-num">~0.28</div><div class="wbar-track"><div class="wbar-fill" style="width:28%;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Asistencias /90</div><div class="wbar-num">0.37</div><div class="wbar-track"><div class="wbar-fill" style="width:37%;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Pases clave /90</div><div class="wbar-num">1.6</div><div class="wbar-track"><div class="wbar-fill" style="width:53%;"></div></div><div class="wbar-pct">/90</div></div>
+
+        <div class="wbar-cat">Finalización y área</div>
+        <div class="wbar-row"><div class="wbar-lbl">Tiros /90 · a puerta%</div><div class="wbar-num">1.9</div><div class="wbar-track"><div class="wbar-fill" style="width:42%;"></div></div><div class="wbar-pct">42%</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Toques en área /90</div><div class="wbar-num">4.47</div><div class="wbar-track"><div class="wbar-fill" style="width:60%;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Goles dentro/fuera área</div><div class="wbar-num">4/1</div><div class="wbar-track"><div class="wbar-fill" style="width:80%;"></div></div><div class="wbar-pct">—</div></div>
+
+        <div class="wbar-cat">Regate y desborde</div>
+        <div class="wbar-row"><div class="wbar-lbl">Regates /90 · éxito%</div><div class="wbar-num">2.0</div><div class="wbar-track"><div class="wbar-fill" style="width:42%;background:#e67e22;"></div></div><div class="wbar-pct">42%</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Duelos ofensivos /90</div><div class="wbar-num">12.48</div><div class="wbar-track"><div class="wbar-fill" style="width:22%;background:#e74c3c;"></div></div><div class="wbar-pct">21.8%</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Veces regateado /90</div><div class="wbar-num">0.9</div><div class="wbar-track"><div class="wbar-fill" style="width:15%;background:#27ae60;"></div></div><div class="wbar-pct">bajo</div></div>
+
+        <div class="wbar-cat">Pase y creación</div>
+        <div class="wbar-row"><div class="wbar-lbl">Pases /90 · precisión</div><div class="wbar-num">—</div><div class="wbar-track"><div class="wbar-fill" style="width:72%;"></div></div><div class="wbar-pct">72%</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Pases campo contrario</div><div class="wbar-num">—</div><div class="wbar-track"><div class="wbar-fill" style="width:73%;"></div></div><div class="wbar-pct">73%</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Centros /90 · precisión</div><div class="wbar-num">—</div><div class="wbar-track"><div class="wbar-fill" style="width:34%;"></div></div><div class="wbar-pct">34%</div></div>
+
+        <div class="wbar-cat">Acción defensiva</div>
+        <div class="wbar-row"><div class="wbar-lbl">Recuperaciones /90</div><div class="wbar-num">3.8</div><div class="wbar-track"><div class="wbar-fill" style="width:51%;background:#27ae60;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Recuperaciones zona rival</div><div class="wbar-num">1.55</div><div class="wbar-track"><div class="wbar-fill" style="width:31%;background:#3498db;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Entradas /90</div><div class="wbar-num">1.6</div><div class="wbar-track"><div class="wbar-fill" style="width:32%;background:#3498db;"></div></div><div class="wbar-pct">/90</div></div>
+        <div class="wbar-row"><div class="wbar-lbl">Pérdidas /90</div><div class="wbar-num">17.7</div><div class="wbar-track"><div class="wbar-fill" style="width:88%;background:#e74c3c;"></div></div><div class="wbar-pct">/90</div></div>
+
+      </div>
+    </div>
+
+    <div class="p2col">
+
+      <div class="sbox2">
+        <div class="sbox-h2">ATRIBUTOS SOFASCORE</div>
+        <div class="attr-grid">
+          <div class="attr-item"><div class="attr-val" style="color:#f39c12;">65</div><div class="attr-lbl">ATQ</div></div>
+          <div class="attr-item"><div class="attr-val" style="color:#e67e22;">55</div><div class="attr-lbl">TEC</div></div>
+          <div class="attr-item"><div class="attr-val" style="color:#e74c3c;">39</div><div class="attr-lbl">TAC</div></div>
+          <div class="attr-item"><div class="attr-val" style="color:#e74c3c;">39</div><div class="attr-lbl">DEF</div></div>
+          <div class="attr-item"><div class="attr-val" style="color:#27ae60;">64</div><div class="attr-lbl">CRE</div></div>
+        </div>
+        <div style="padding:0 14px 8px;font-size:8.5px;color:#7f8c8d;border-top:1px solid #eee;">
+          <strong>Fortalezas:</strong> Presión alta · Posicionamiento ofensivo · Capacidad creativa<br>
+          <strong>Debilidades:</strong> Control de balón · Baja consistencia 1vs1 · Pérdidas elevadas
+        </div>
+      </div>
+
+      <div class="sbox2">
+        <div class="sbox-h2">EVOLUCIÓN MENSUAL SOFASCORE</div>
+        <div class="monthly">
+          <div class="month-row">
+            <div class="mbox"><div class="mname">Sep</div><div class="mval good">6.8</div></div>
+            <div class="mbox"><div class="mname">Oct</div><div class="mval good">7.0</div></div>
+            <div class="mbox"><div class="mname">Nov</div><div class="mval good">6.9</div></div>
+            <div class="mbox"><div class="mname">Dic</div><div class="mval good">7.1</div></div>
+            <div class="mbox"><div class="mname">Ene</div><div class="mval good">7.0</div></div>
+          </div>
+          <div class="month-row" style="margin-top:6px;">
+            <div class="mbox"><div class="mname">Feb</div><div class="mval warn">6.3</div></div>
+            <div class="mbox"><div class="mname">Mar</div><div class="mval good">7.4</div></div>
+            <div class="mbox"><div class="mname">—</div><div class="mval">—</div></div>
+            <div class="mbox"><div class="mname">—</div><div class="mval">—</div></div>
+            <div class="mbox"><div class="mname">Media</div><div class="mval" style="background:#fff3cd;color:#856404;">6.9</div></div>
+          </div>
+        </div>
+        <div class="evolution-note">
+          <strong>Patrón detectado:</strong> Rendimiento estable 6.8–7.1 con caída puntual febrero (6.3) y recuperación marzo (7.4). 
+          Perfil de jugador gestionable en carga física. 2× Equipo de la Semana (octubre, marzo).
+        </div>
+      </div>
+
+      <div class="sbox2">
+        <div class="sbox-h2">VALORACIÓN POR DIMENSIÓN</div>
+        <div class="verdict">
+          <div class="vbox"><div class="vbox-lbl">Ofensiva</div><div class="vbox-val" style="color:#f39c12;">3.3</div><div class="vbox-sub">creación 4 · finalización 3 · desborde 2</div></div>
+          <div class="vbox"><div class="vbox-lbl">Defensiva</div><div class="vbox-val" style="color:#e67e22;">2.5</div><div class="vbox-sub">presión 3 · recuperación 2 · cobertura 2</div></div>
+          <div class="vbox"><div class="vbox-lbl">Individual</div><div class="vbox-val" style="color:#e67e22;">2.3</div><div class="vbox-sub">técnica 2 · táctica 2 · físico 3</div></div>
+        </div>
+      </div>
+
+      <div class="sbox2">
+        <div class="sbox-h2">MAPA DE CALOR — Temporada 2025/26</div>
+        <div class="heatbox">
+          <img src="data:image/jpeg;base64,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" alt="Mapa de calor Brian Cipenga" style="width:100%;border-radius:4px;">
+          <div class="heat-cap">
+            <strong>Zona de máxima intensidad:</strong> Banda izquierda ofensiva + interior hacia mediapunta. 
+            Corte frecuente hacia el centro con pie derecho. Presencia significativa en área rival (segundo palo). 
+            Baja actividad en campo propio — perfil de extremo puro sin responsabilidades defensivas profundas.
+          </div>
+        </div>
+      </div>
+
+      <div class="sbox2">
+        <div class="sbox-h2">ESTADÍSTICAS DETALLADAS CRUZADAS</div>
+        <table class="dtable">
+          <tr class="dcat"><td colspan="2">Producción ofensiva</td></tr>
+          <tr><td>Goles temporada / cada minutos</td><td>5 / 337 min</td></tr>
+          <tr><td>Goles dentro / fuera / cabeza</td><td>4 / 1 / 1</td></tr>
+          <tr><td>Asistencias / ocasiones creadas</td><td>7 / 7</td></tr>
+          <tr><td>Tiros / partido · a puerta%</td><td>1.9 / 42%</td></tr>
+          <tr class="dcat"><td colspan="2">Participación y pase</td></tr>
+          <tr><td>Toques / partido</td><td>46</td></tr>
+          <tr><td>Precisión pase / campo contrario</td><td>72% / 73%</td></tr>
+          <tr><td>Pases clave / partido</td><td>1.6</td></tr>
+          <tr class="dcat"><td colspan="2">Duelos y pérdidas</td></tr>
+          <tr><td>Duelos totales / ganados%</td><td>12.5 / 44%</td></tr>
+          <tr><td>Duelos aéreos / suelo ganados%</td><td>42% / 45%</td></tr>
+          <tr><td>Regates completados / éxito%</td><td>2.0 / 42%</td></tr>
+          <tr><td>Pérdidas / partido · faltas</td><td>17.7 / 0.7</td></tr>
+        </table>
+      </div>
+
+      <div class="sbox2">
+        <div class="sbox-h2">HISTORIAL / SITUACIÓN CONTRACTUAL</div>
+        <table class="ttable">
+          <tr><td>CD Castellón</td><td>2024–2026</td><td>En propiedad</td></tr>
+          <tr><td>Selección RD Congo</td><td>Desde 10/2025</td><td>6 caps / 0 goles</td></tr>
+        </table>
+        <div class="dsources">
+          <a href="https://www.transfermarkt.es">Transfermarkt</a> &nbsp;·&nbsp;
+          <a href="https://www.sofascore.com">SofaScore</a> &nbsp;·&nbsp;
+          <a href="https://www.wyscout.com">Wyscout</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">ScoutLabs &middot; No es ver fútbol, es saber de fútbol &middot; Insight Scouting &middot; Sistema v2.0 · LaLiga Hypermotion × 0.92 · 24/03/2026</div>
+</div>
+
+</body>
+</html>
